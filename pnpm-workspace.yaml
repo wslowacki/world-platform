@@ -1,6 +1,7 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+  - 'tools/*'
 allowBuilds:
   '@swc/core': true
   nx: true

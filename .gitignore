@@ -44,3 +44,6 @@ vitest.config.*.timestamp*
 
 # Local notes (never committed)
 .localdocs/
+
+# Personal agent settings
+.claude/settings.local.json
