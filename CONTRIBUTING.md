@@ -14,7 +14,7 @@ Requirements: macOS or Linux (on Windows run `git config core.symlinks true` bef
 
 ## Workflow
 
-1. Branch from an up-to-date `main` as `<type>/<short-description>`, for example `feat/dice-module`. Types: `feat`, `fix`, `docs`, `chore`, `refactor`, `perf`, `test`, `build`, `ci`, `revert`.
+1. Branch from an up-to-date `main` as `<type>/<short-description>`, for example `feat/dice-module`. Types: `feat`, `fix`, `docs`, `chore`, `refactor`, `perf`, `test`, `build`, `ci`, `revert`. Renovate opens its own `renovate/*` branches.
 2. Commit with [Conventional Commits](https://www.conventionalcommits.org/): `feat(engine): add dice module`.
 3. Before pushing, make sure these pass (the `pre-push` hook runs lint, typecheck and test; CI runs all of them):
 
