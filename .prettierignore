@@ -1,0 +1,13 @@
+# Generated and build output
+dist
+out-tsc
+test-output
+coverage
+storybook-static
+.nx/cache
+.nx/workspace-data
+.nx/self-healing
+pnpm-lock.yaml
+
+# Planning documents are edited by hand (Polish prose and wide tables)
+.ai

@@ -30,11 +30,11 @@ Wersje bibliotek podane są jako główne linie aktualne w chwili pisania. Na st
 
 | Obszar | Wybór | Uzasadnienie |
 | --- | --- | --- |
-| Język | TypeScript (strict), ESM | Wspólny dla całego monorepo |
-| Środowisko | Node 24 LTS | Zgodnie ze stackiem silnika |
-| Monorepo | Nx + pnpm 10 workspaces | `nx affected`, `enforce-module-boundaries`, generatory Angulara i NestJS |
+| Język | TypeScript 6.0 (strict), ESM | Wspólny dla całego monorepo. Angular 22 wymaga TypeScriptu 6.0 |
+| Środowisko | Node 26 LTS | Zgodnie ze stackiem silnika |
+| Monorepo | Nx 24 + pnpm 12 workspaces | `nx affected`, `enforce-module-boundaries`, generatory Angulara i NestJS |
 | Schematy | zod 4 | Ten sam ekosystem co silnik. `z.toJSONSchema()` i `.meta()` dla formularzy (ZST-06) |
-| Testy | Vitest 4 (jednostkowe, integracyjne), Playwright (E2E, wydajność) | Jedna wersja w monorepo, wspólna z silnikiem i stroną |
+| Testy | Vitest 5 (jednostkowe, integracyjne), Playwright (E2E, wydajność) | Jedna wersja w monorepo, wspólna z silnikiem i stroną |
 | Lint | ESLint (flat config) z `typescript-eslint`, `angular-eslint`, `no-restricted-imports` i `packages/eslint-plugin-ds` | Jeden linter i jedna bramka CI w całym monorepo, łącznie z szablonami Angulara (decyzja z 14 grudnia 2026) |
 | Formatowanie | Prettier | Zgodnie z resztą monorepo |
 | Commity | commitlint + Husky | Zgodnie ze stackiem strony |
@@ -46,7 +46,7 @@ Wersje bibliotek podane są jako główne linie aktualne w chwili pisania. Na st
 | Usługa | Obraz | Rola |
 | --- | --- | --- |
 | `db` | Własny obraz na bazie `postgres:17` z polskim słownikiem wyszukiwania (sekcja 6.4) | Baza danych i kolejka zadań |
-| `app` | Node 24 slim + `git` + `postgresql-client` | NestJS: API, sesja, SSE oraz serwowanie zbudowanej aplikacji Angulara |
+| `app` | Node 26 slim + `git` + `postgresql-client` | NestJS: API, sesja, SSE oraz serwowanie zbudowanej aplikacji Angulara |
 | `worker` | Oficjalny obraz Playwright (z Chromium) w wersji zgodnej z Playwright w lockfile, uruchamiany jako `pwuser` (bez uprawnień roota) z profilem seccomp dostarczanym przez Playwright | Zadania w tle: PDF, paczka, symulacja, pełna walidacja, publikacja, kopie zapasowe. Sandbox Chromium włączony (bez `--no-sandbox`, sekcja 6.4 stacku silnika) |
 
 - Port `app` jest wystawiony wyłącznie na `127.0.0.1` (domyślnie `127.0.0.1:4300`). `db` nie wystawia portu na hosta. W trybie deweloperskim opcjonalnie `127.0.0.1:5433`.
@@ -347,8 +347,8 @@ Odrzucone: `sharp` (natywna zależność ze skryptem instalacyjnym, niepotrzebna
 
 | Obszar | Wybór |
 | --- | --- |
-| Jednostkowe (frontend) | Vitest 4 przez builder testów jednostkowych Angulara, środowisko `jsdom` dla serwisów i komponentów bez canvas |
-| Jednostkowe (backend) | Vitest 4 (z `unplugin-swc` dla metadanych dekoratorów NestJS) |
+| Jednostkowe (frontend) | Vitest 5 przez builder testów jednostkowych Angulara, środowisko `jsdom` dla serwisów i komponentów bez canvas |
+| Jednostkowe (backend) | Vitest 5 (z `unplugin-swc` dla metadanych dekoratorów NestJS) |
 | Integracyjne API | Vitest + Testcontainers (`@testcontainers/postgresql`) z obrazem `db` (ze słownikiem). Blokada optymistyczna, transakcje z kolejką, import i eksport, FTS (FR-140) |
 | Kontrakty | Test porównujący wygenerowany `openapi.json` z zacommitowanym. Testy endpointów z walidacją odpowiedzi schematami zod (FR-139, FR-131) |
 | Import i eksport bez zmian | Test integracyjny na grze demonstracyjnej: import, eksport, brak różnic w plikach (FR-141) |
@@ -479,3 +479,4 @@ Zmiany naniesione w `studio-prd.md` 14 grudnia 2026:
 
 - 14 grudnia 2026: naniesiono pozycje z `.ai/init/przeglad-prd-zmiany.md`: A7, A13, B1, B2, B3, B4; tabela z sekcji 11 naniesiona w PRD (A8).
 - 14 grudnia 2026: porządki przed publikacją repo (kontekst osobisty, licencja MIT, odwołania do usuniętych dokumentów planu).
+- 14 grudnia 2026: wersje narzędzi sprawdzone przy tworzeniu szkieletu monorepo: Node 26 LTS, pnpm 12, TypeScript 6.0 (TypeScript 7 nie jest jeszcze wspierany przez Nx, typescript-eslint i Angulara), Vitest 5, ESLint 10, Storybook 10 (Nx nie wspiera jeszcze Storybooka 11).

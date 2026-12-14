@@ -7,6 +7,9 @@ node_modules/
 
 # Build output
 dist/
+out-tsc/
+test-output/
+*.tsbuildinfo
 out/
 .next/
 storybook-static/
@@ -34,3 +37,10 @@ test-results/
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# Vitest
+vitest.config.*.timestamp*
+.vitest
+
+# Local notes (never committed)
+.localdocs/

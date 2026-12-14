@@ -20,9 +20,9 @@ Wersje bibliotek podane są jako główne wersje aktualne w chwili pisania. Na s
 
 | Obszar | Wybór | Uzasadnienie |
 | --- | --- | --- |
-| Język | TypeScript (strict), tylko ESM | Wspólny dla całego monorepo |
-| Środowisko | Node 24 LTS | Zgodnie ze stackiem silnika |
-| Monorepo | Nx + pnpm 10 workspaces | `nx affected`, reguły `enforce-module-boundaries`, cache zadań |
+| Język | TypeScript 6.0 (strict), tylko ESM | Wspólny dla całego monorepo. TypeScript 7 (kompilator natywny) dopiero po wsparciu w Nx, typescript-eslint i Angularze |
+| Środowisko | Node 26 LTS | Zgodnie ze stackiem silnika |
+| Monorepo | Nx 24 + pnpm 12 workspaces | `nx affected`, reguły `enforce-module-boundaries`, cache zadań |
 | Schematy | zod 4 | Ten sam ekosystem co silnik, schematy frontmattera w `packages/content-schema` |
 | Frontmatter | `yaml` (YAML 1.2) + `remark-frontmatter` | Ta sama biblioteka i ten sam tryb co w silniku |
 
@@ -100,8 +100,8 @@ Odrzucone: Tailwind (utility classes utrudniają egzekwowanie warstw tokenów i 
 
 | Obszar | Wybór | Uzasadnienie |
 | --- | --- | --- |
-| Storybook | Storybook 10, framework `@storybook/react-vite` | Najnowsza linia, ESM, builder Vite wymagany przez `addon-vitest` |
-| Testy interakcji | `@storybook/addon-vitest` + Vitest 4 w trybie przeglądarki (provider Playwright, Chromium) | Stories są testami, jeden runner dla całego repo |
+| Storybook | Storybook 10, framework `@storybook/react-vite` | ESM, builder Vite wymagany przez `addon-vitest`. Storybook 11 (grudzień 2026) dopiero po wsparciu w `@nx/storybook` |
+| Testy interakcji | `@storybook/addon-vitest` + Vitest 5 w trybie przeglądarki (provider Playwright, Chromium) | Stories są testami, jeden runner dla całego repo |
 | Dostępność | `@storybook/addon-a11y` (axe-core) z `parameters.a11y.test = 'error'` | Błąd axe przerywa test (FR-022) |
 | Dokumentacja | `@storybook/addon-docs` z MDX per komponent | Strona dokumentacji z sekcjami wymaganymi przez FR-021 |
 | Motywy | Własny dekorator ustawiający `data-theme` i parametr globalny `theme` | Testy uruchamiane dla obu motywów przez dwa projekty Vitest z różnym `globals.theme` |
@@ -116,7 +116,7 @@ Manifest komponentów dla agentów AI (PRD FR-032a): skrypt w CI generuje JSON z
 
 | Obszar | Wybór | Uzasadnienie |
 | --- | --- | --- |
-| Linter TS/TSX | ESLint 9 (flat config) z `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y` | Jeden linter i jedna bramka CI w całym monorepo (wspólnie z silnikiem i Studiem, gdzie dochodzi `angular-eslint`). Stabilne API reguł |
+| Linter TS/TSX | ESLint 10 (flat config) z `typescript-eslint`, `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y` | Jeden linter i jedna bramka CI w całym monorepo (wspólnie z silnikiem i Studiem, gdzie dochodzi `angular-eslint`). Stabilne API reguł |
 | Plugin DS | `packages/eslint-plugin-ds` z regułami `no-raw-color`, `no-palette-token`, `no-hardcoded-ui-text`, napisany w API reguł ESLint | Własne reguły egzekwujące design system |
 | Testy reguł | `RuleTester` z ESLint uruchamiany w Vitest | Standardowy sposób testowania reguł |
 | Granice importów | ESLint `no-restricted-imports` + Nx `enforce-module-boundaries` | Zakaz `next/*`, `engine/compiler`, `engine/export` w `packages/player` |
@@ -237,8 +237,8 @@ Skrypt `apps/web/scripts/postbuild.ts` czyta wynik eksportu statycznego i warstw
 
 | Obszar | Wybór |
 | --- | --- |
-| Testy jednostkowe | Vitest 4 (projekty w workspace, wspólne z silnikiem) |
-| Testy komponentów | Vitest 4 w trybie przeglądarki przez `addon-vitest` (sekcja 4) |
+| Testy jednostkowe | Vitest 5 (projekty w workspace, wspólne z silnikiem) |
+| Testy komponentów | Vitest 5 w trybie przeglądarki przez `addon-vitest` (sekcja 4) |
 | E2E | Playwright: przejście gry demonstracyjnej w PL i EN na telefonie i desktopie, kontynuacja po odświeżeniu, zmiana języka, tryb offline (`context.setOffline(true)` po wczytaniu paczki), dwie karty |
 | A11y stron | `@axe-core/playwright` na każdym typie strony i w stanach odtwarzacza |
 | Lighthouse | `@lhci/cli` na profilu mobilnym, asercje kategorii ≥ 0,95 i budżety rozmiaru skryptów per strona (`resourceSizes`) |
@@ -320,7 +320,7 @@ Zmiany naniesione w `website-prd.md` 14 grudnia 2026:
 
 - Linter: ESLint w całym monorepo (decyzja z 14 grudnia 2026). Propozycja ujednolicenia na Oxlint została odrzucona.
 - `apps/cli` dostaje polecenie `new` (szablony treści strony) i walidację frontmattera oraz MDX z `packages/content-schema`. Oznacza to zależność CLI od tego pakietu i od `@mdx-js/mdx` w bundlu `world.mjs`.
-- Vitest 4 i Playwright wspólne dla silnika i strony (jedna wersja w monorepo).
+- Vitest 5 i Playwright wspólne dla silnika i strony (jedna wersja w monorepo).
 
 ## 14. Ryzyka i decyzje do potwierdzenia
 
@@ -332,3 +332,4 @@ Zmiany naniesione w `website-prd.md` 14 grudnia 2026:
 
 - 14 grudnia 2026: naniesiono pozycje z `.ai/init/przeglad-prd-zmiany.md`: A3, A5, A7, A10, A14, A15, B5, B6, B7, B9, C2. Hosting zmieniony z Vercel na Cloudflare, metryki od użytkowników przez `web-vitals` i własny endpoint.
 - 14 grudnia 2026: porządki przed publikacją repo (kontekst osobisty, licencja MIT, odwołania do usuniętych dokumentów planu).
+- 14 grudnia 2026: wersje narzędzi sprawdzone przy tworzeniu szkieletu monorepo: Node 26 LTS, pnpm 12, TypeScript 6.0 (TypeScript 7 nie jest jeszcze wspierany przez Nx, typescript-eslint i Angulara), Vitest 5, ESLint 10, Storybook 10 (Nx nie wspiera jeszcze Storybooka 11).

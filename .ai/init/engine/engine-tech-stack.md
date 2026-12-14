@@ -17,8 +17,8 @@ Dokument uzupełnia PRD (`.ai/init/engine/engine-prd.md`) i zamyka otwarte kwest
 
 | Obszar | Wybór | Uzasadnienie |
 | --- | --- | --- |
-| Język | TypeScript (strict), tylko ESM | Wspólny dla całego monorepo |
-| Środowisko | Node 24 LTS | Web Crypto, rekursywne `fs.watch`, stabilne ESM |
+| Język | TypeScript 6.0 (strict), tylko ESM | Wspólny dla całego monorepo. TypeScript 7 (kompilator natywny) dopiero po wsparciu w Nx, typescript-eslint i Angularze |
+| Środowisko | Node 26 LTS | Aktywny LTS od października 2026. Web Crypto, rekursywne `fs.watch`, stabilne ESM |
 | Monorepo | Nx + pnpm workspaces | Reguły granic modułów, `nx affected` |
 | Build pakietu | `tsc` przez `@nx/js:tsc`: ESM + `.d.ts`, trzy punkty wejścia w mapie `exports` | Bez publikacji w npm biblioteka nie wymaga bundlowania ani dodatkowego narzędzia |
 | Schematy (compiler, export) | zod 4 | Natywne `z.toJSONSchema()` i `.meta()`: metadane pól dla Studia (FR-027) |
@@ -206,7 +206,7 @@ Otwarte kroje z pełnym zestawem polskich znaków, osadzane przez `@font-face`. 
 | --- | --- |
 | Parser argumentów | `commander` |
 | Kolory w terminalu | `picocolors` |
-| Obserwowanie plików | `fs.watch` z `recursive: true` (Node 24, macOS i Linux) z krótkim debounce |
+| Obserwowanie plików | `fs.watch` z `recursive: true` (Node 26, macOS i Linux) z krótkim debounce |
 | Serwer `dev` | `node:http` + Server-Sent Events do przeładowania (bez Vite) |
 | Odtwarzacz debug | Vanilla TS zbudowany esbuildem do jednego pliku podczas buildu CLI |
 | Dystrybucja CLI | Jeden plik `world.mjs` zbundlowany esbuildem (wszystkie zależności poza Playwright), dołączany do GitHub Release dla każdego tagu `platform`. To nie jest publikacja w npm |
@@ -256,7 +256,7 @@ Naruszenie jest błędem walidacji. Adapter plików w CLI sprawdza to niezależn
 
 ### 9.3. Łańcuch dostaw
 
-- pnpm 10 domyślnie blokuje skrypty `postinstall`. Wyjątki wpisane jawnie w `onlyBuiltDependencies`.
+- pnpm 12 domyślnie blokuje skrypty instalacyjne. Wyjątki wpisane jawnie w `allowBuilds` w `pnpm-workspace.yaml`. Domyślny `minimumReleaseAge` odrzuca wydania młodsze niż doba, a wersje zależności są przypięte dokładnie.
 - `pnpm install --frozen-lockfile` w każdym CI.
 - Akcje GitHub przypięte do SHA commita.
 - Renovate albo Dependabot dla aktualizacji zależności, z grupowaniem i ręcznym zatwierdzaniem.
@@ -325,3 +325,4 @@ Do przeniesienia do `docs/adr/` (PRD FR-133).
 ## Rejestr zmian
 
 - 14 grudnia 2026: naniesiono pozycje z `.ai/init/przeglad-prd-zmiany.md`: A4, A6, A7, A8 (ZST-01, ZST-02, ZS-01, ZS-02, ZST-07 w przykładzie formatu), A2, A13, B7, C5.
+- 14 grudnia 2026: wersje narzędzi sprawdzone przy tworzeniu szkieletu monorepo: Node 26 LTS, pnpm 12, TypeScript 6.0 (TypeScript 7 nie jest jeszcze wspierany przez Nx, typescript-eslint i Angulara), Vitest 5, ESLint 10, Storybook 10 (Nx nie wspiera jeszcze Storybooka 11).

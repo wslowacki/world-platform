@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/engine"
+    },
+    {
+      "path": "./packages/ui"
+    },
+    {
+      "path": "./apps/cli"
+    },
+    {
+      "path": "./packages/tokens"
+    },
+    {
+      "path": "./packages/eslint-plugin-ds"
+    }
+  ],
+  "compilerOptions": {}
+}
