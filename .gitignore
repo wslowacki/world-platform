@@ -1,0 +1,36 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+.next/
+storybook-static/
+
+# Nx
+.nx/
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+
+# Cloudflare
+.wrangler/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
