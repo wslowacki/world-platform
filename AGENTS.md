@@ -41,6 +41,10 @@ The `pre-push` hook runs lint, typecheck and test for affected projects; CI runs
 - `packages/engine` depends on nothing else in the repo. Callers pass inputs in (for example the PDF theme from `packages/tokens`).
 - The engine has three entry points with different runtimes: `runtime` and `compiler` run in browsers and Web Workers (no Node APIs, no DOM), `export` is Node-only. Details in `packages/engine/AGENTS.md`.
 
+## Decisions
+
+Architecture decisions are recorded in [`docs/adr/`](docs/adr/README.md). Read the relevant ADR before changing a technology or a boundary it covers. A change that introduces or reverses a significant decision adds a new ADR from `docs/adr/template.md` in the same PR.
+
 ## Dependencies
 
 - Every new dependency needs a reason in the PR description; prefer the platform or an existing dependency.

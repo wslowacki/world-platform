@@ -16,4 +16,5 @@
 
 - [ ] `pnpm nx affected -t lint typecheck test build` passes
 - [ ] New dependencies are justified above
+- [ ] Significant decisions have an ADR in `docs/adr/`
 - [ ] Docs, `AGENTS.md` or skills updated if conventions changed

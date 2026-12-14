@@ -38,7 +38,8 @@ Requirements: macOS or Linux (on Windows run `git config core.symlinks true` bef
 
 ## Architecture and decisions
 
-- Requirements and technical decisions: [`.ai/init/`](.ai/init/) (Polish).
+- Requirements and technical decisions: [`.ai/init/`](.ai/init/) (Polish); English summary of the engine requirements: [`docs/engine-prd-summary.md`](docs/engine-prd-summary.md).
+- Architecture decisions: [`docs/adr/`](docs/adr/README.md).
 - Project boundaries: `scope:*` tags and `depConstraints` in [`eslint.config.mjs`](eslint.config.mjs).
 - How AI agents are used in this repository: [`docs/ai-workflow.md`](docs/ai-workflow.md).
 
