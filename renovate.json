@@ -7,12 +7,25 @@
   ],
   "rangeStrategy": "pin",
   "minimumReleaseAge": "3 days",
-  "vulnerabilityAlerts": { "enabled": true, "labels": ["security"] },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "labels": ["security"]
+  },
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": ["before 6am on monday"]
   },
   "packageRules": [
+    {
+      "description": "Node.js majors are a deliberate decision (see the tech stacks); .nvmrc tracks the LTS line and engines stays a range",
+      "matchManagers": ["nvm"],
+      "enabled": false
+    },
+    {
+      "description": "engines declares supported ranges, so it is never pinned",
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
     {
       "groupName": "nx",
       "matchPackageNames": ["nx", "@nx/**"]

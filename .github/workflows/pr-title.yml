@@ -36,6 +36,7 @@ jobs:
       - name: Check branch name
         env:
           BRANCH: ${{ github.head_ref }}
+        # Renovate names its branches renovate/<update>; its PR titles still follow Conventional Commits.
         run: |
-          printf '%s' "$BRANCH" | grep -Eq '^(feat|fix|docs|chore|refactor|perf|test|build|ci|revert)/[a-z0-9][a-z0-9-]*$' \
+          printf '%s' "$BRANCH" | grep -Eq '^((feat|fix|docs|chore|refactor|perf|test|build|ci|revert)/[a-z0-9][a-z0-9-]*|renovate/.+)$' \
             || { echo "Branch \"$BRANCH\" does not match <type>/<short-description>"; exit 1; }
