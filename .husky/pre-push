@@ -1,0 +1,2 @@
+sh scripts/check-branch.sh --name
+pnpm exec nx affected -t lint typecheck test --base=origin/main

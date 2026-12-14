@@ -1,0 +1,33 @@
+{
+  "name": "@platform/engine",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./package.json": "./package.json",
+    "./runtime": {
+      "@platform/source": "./src/runtime/index.ts",
+      "types": "./dist/runtime/index.d.ts",
+      "import": "./dist/runtime/index.js",
+      "default": "./dist/runtime/index.js"
+    },
+    "./compiler": {
+      "@platform/source": "./src/compiler/index.ts",
+      "types": "./dist/compiler/index.d.ts",
+      "import": "./dist/compiler/index.js",
+      "default": "./dist/compiler/index.js"
+    },
+    "./export": {
+      "@platform/source": "./src/export/index.ts",
+      "types": "./dist/export/index.d.ts",
+      "import": "./dist/export/index.js",
+      "default": "./dist/export/index.js"
+    }
+  },
+  "nx": {
+    "tags": [
+      "scope:engine",
+      "type:lib"
+    ]
+  }
+}
