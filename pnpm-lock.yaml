@@ -353,6 +353,8 @@ importers:
 
   tools/agent-hooks: {}
 
+  tools/docs-check: {}
+
 packages:
 
   '@acemir/cssom@0.9.33':

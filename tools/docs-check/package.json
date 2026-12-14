@@ -1,0 +1,20 @@
+{
+  "name": "@platform/docs-check",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "nx": {
+    "tags": [
+      "scope:tooling",
+      "type:tool"
+    ],
+    "targets": {
+      "test": {
+        "inputs": [
+          "default",
+          "{workspaceRoot}/**/*.md"
+        ]
+      }
+    }
+  }
+}
