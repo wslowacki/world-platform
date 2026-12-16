@@ -2,7 +2,9 @@
 
 ## What and why
 
-<!-- What changes and why. Link requirement IDs from .ai/init/ (FR-xxx, US-xxx) and issues. -->
+<!-- What changes and why. Link requirement IDs from .ai/init/ (FR-xxx, US-xxx). -->
+
+Closes #
 
 ## How to verify
 

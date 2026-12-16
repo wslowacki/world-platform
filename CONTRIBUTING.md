@@ -14,9 +14,10 @@ Requirements: macOS or Linux (on Windows run `git config core.symlinks true` bef
 
 ## Workflow
 
-1. Branch from an up-to-date `main` as `<type>/<short-description>`, for example `feat/dice-module`. Types: `feat`, `fix`, `docs`, `chore`, `refactor`, `perf`, `test`, `build`, `ci`, `revert`. Renovate opens its own `renovate/*` branches.
-2. Commit with [Conventional Commits](https://www.conventionalcommits.org/): `feat(engine): add dice module`.
-3. Before pushing, make sure these pass (the `pre-push` hook runs lint, typecheck and test; CI runs all of them):
+1. Pick an issue from the [project board](https://github.com/users/wslowacki/projects/1); work is planned as issues in milestones, with labels `area:*` and `type:*`.
+2. Branch from an up-to-date `main` as `<type>/<short-description>`, for example `feat/dice-module`. Types: `feat`, `fix`, `docs`, `chore`, `refactor`, `perf`, `test`, `build`, `ci`, `revert`. Renovate opens its own `renovate/*` branches.
+3. Commit with [Conventional Commits](https://www.conventionalcommits.org/): `feat(engine): add dice module`.
+4. Before pushing, make sure these pass (the `pre-push` hook runs lint, typecheck and test; CI runs all of them):
 
    ```sh
    pnpm nx format:write
@@ -24,7 +25,7 @@ Requirements: macOS or Linux (on Windows run `git config core.symlinks true` bef
    pnpm nx affected -t lint typecheck test build --base=origin/main
    ```
 
-4. Open a pull request with a Conventional Commits title and the template filled in. PRs are squash-merged, so the title becomes the commit on `main`.
+5. Open a pull request with a Conventional Commits title and the template filled in, including `Closes #<issue>`. PRs are squash-merged, so the title becomes the commit on `main`.
 
 ## What is enforced where
 
