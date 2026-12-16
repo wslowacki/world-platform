@@ -11,7 +11,7 @@ The maintainer designs and decides; AI coding agents (Claude Code and Google Ant
 
 1. **Requirements.** Each product area has a PRD in [`.ai/init/`](../.ai/init/) (Polish) with numbered requirements (`FR-xxx`), user stories with acceptance criteria (`US-xxx`) and success metrics. PRDs are drafted with an agent and decided by the maintainer.
 2. **Technical decisions.** A tech-stack document per area records chosen libraries, rejected alternatives and open risks. Cross-document reviews ([`przeglad-prd-zmiany.md`](../.ai/init/przeglad-prd-zmiany.md)) keep the areas consistent; every change to a planning document is logged in its change log section ("Rejestr zmian").
-3. **Tasks.** Work is split into issues tied to milestones and requirement IDs.
+3. **Tasks.** Work is split into issues tied to milestones and requirement IDs, tracked on the [project board](https://github.com/users/wslowacki/projects/1). Each PR closes its issue (`Closes #N`).
 4. **Implementation.** An agent works on a `<type>/<short-description>` branch, following [AGENTS.md](../AGENTS.md) and the skills in [`.agents/skills/`](../.agents/skills/).
 5. **Verification.** Git hooks and CI run the checks listed under [Guardrails](#guardrails); the PR title is checked against Conventional Commits.
 6. **Review and merge.** The maintainer reviews every PR (the [PR template](../.github/pull_request_template.md) has an "AI usage and verification" section) and merges it.

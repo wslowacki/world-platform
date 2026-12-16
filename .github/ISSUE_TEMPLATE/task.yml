@@ -1,6 +1,6 @@
 name: Task
-description: A planned piece of work, usually from a milestone in .ai/init/mvp.md
-labels: [task]
+description: A planned piece of work in a milestone (see .ai/init/mvp.md)
+labels: [type:task]
 body:
   - type: textarea
     id: goal
