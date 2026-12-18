@@ -48,7 +48,7 @@ Jako jedyny autor settingu nie mam narzędzi, żeby pisać grę paragrafową bez
 Cel: repo gotowe do pokazania publicznie od 18 stycznia. Gra na stronie i Studio nie są jej częścią.
 
 - [ ] Silnik, kamień 1: format treści, konfiguracja gry, parser, walidator w trybie szybkim, runtime, model widoku, zapis i wczytanie stanu, CLI `validate`; testy property-based i zestaw przypadków walidatora zielone.
-- [ ] Prototyp PDF z włączonym sandboxem Chromium zielony w CI (zadanie z kamienia 1, decyzja o obejściu należy do właściciela).
+- [x] Prototyp PDF z włączonym sandboxem Chromium zielony w CI (zadanie z kamienia 1, decyzja o obejściu należy do właściciela).
 - [ ] Strona, etap A: tokeny i motywy, komponenty `packages/ui`, Storybook 10 z testami interakcji i a11y, obowiązkowa wizualna regresja, plugin ESLint `eslint-plugin-ds` i Stylelint.
 - [ ] Publiczny Storybook na Cloudflare (`noindex`), link w README.
 - [x] README po angielsku: opis, diagram pakietów, komendy, indeks ADR, sekcja „How this repo is built with AI agents”, angielskie podsumowanie procesu z przetłumaczonym przykładem.
@@ -67,3 +67,4 @@ W tej kolejności: Patreon i treści płatne, gra na Steamie, wersja książkowa
 - 14 grudnia 2026: aktualizacja do stanu PRD po przeglądzie `.ai/init/przeglad-prd-zmiany.md` (A9, A11, A12, B5, B7, B8).
 - 14 grudnia 2026: porządki przed publikacją repo (kontekst osobisty, licencja MIT, odwołania do usuniętych dokumentów planu).
 - 16 grudnia 2026: lista kontrolna wersji pokazowej przeniesiona do issues i kamieni w GitHubie (tablica GitHub Projects „Platform”); odhaczone README, ADR i proces.
+- 18 grudnia 2026: prototyp PDF z włączonym sandboxem Chromium zielony w CI (runner Ubuntu z profilem AppArmor, kontener Playwright z seccomp); odhaczony.

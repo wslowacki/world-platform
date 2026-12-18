@@ -28,6 +28,10 @@ The same game is sold as a digital PDF (DriveThruRPG) and played in the browser.
 - Chromium is a heavy dependency, limited to `engine/export` and loaded dynamically, so the rest of the CLI runs without it.
 - Running headers with paragraph ranges ("112–115") are not possible in Chromium (`string-set` is unsupported); the PRD does not require them.
 - Running the sandbox in CI and containers needs specific setup (non-root user, Playwright's seccomp profile), proven by a prototype in milestone 1.
+- Prototype result (2026-12-18, [PR #43](https://github.com/wslowacki/world-platform/pull/43)): the sandbox runs in both environments, with no `--no-sandbox`.
+  - Playwright disables the sandbox by default, so `renderPdf` sets `chromiumSandbox: true` explicitly.
+  - Container: the Playwright image as `pwuser` with Playwright's seccomp profile ([`.github/seccomp`](../../.github/seccomp/README.md)) works without changes.
+  - Ubuntu runners (23.10 and later) block unprivileged user namespaces through AppArmor, and Chromium aborts with "No usable sandbox!". The owner chose an AppArmor profile that allows user namespaces only for Playwright's Chromium ([`.github/apparmor`](../../.github/apparmor/README.md)); the same profile applies to the content repository's CI and to authors on Ubuntu.
 
 ## Revisit when
 

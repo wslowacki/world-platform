@@ -11,7 +11,12 @@
     ],
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["vitest.config.mts", "src/**/*.spec.ts", "src/**/*.test.ts"],
+  "include": [
+    "vitest.config.mts",
+    "vitest.pdf.config.mts",
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts"
+  ],
   "references": [
     {
       "path": "./tsconfig.runtime.json"

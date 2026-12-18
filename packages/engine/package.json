@@ -24,10 +24,27 @@
       "default": "./dist/export/index.js"
     }
   },
+  "peerDependencies": {
+    "playwright": ">=1.66.0"
+  },
+  "peerDependenciesMeta": {
+    "playwright": {
+      "optional": true
+    }
+  },
   "nx": {
     "tags": [
       "scope:engine",
       "type:lib"
-    ]
+    ],
+    "targets": {
+      "test-pdf": {
+        "command": "vitest run --config vitest.pdf.config.mts",
+        "options": {
+          "cwd": "{projectRoot}"
+        },
+        "cache": false
+      }
+    }
   }
 }

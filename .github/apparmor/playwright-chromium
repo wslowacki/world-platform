@@ -1,0 +1,14 @@
+# Lets the Chromium binaries that Playwright downloads create unprivileged user
+# namespaces, which the Chromium sandbox needs. Ubuntu 23.10 and later block
+# this for unconfined programs (kernel.apparmor_restrict_unprivileged_userns=1);
+# this profile lifts the block for these binaries only.
+# Pattern from https://chromium.googlesource.com/chromium/src/+/main/docs/security/apparmor-userns-restrictions.md
+
+abi <abi/4.0>,
+include <tunables/global>
+
+profile playwright-chromium @{HOME}/.cache/ms-playwright/chromium{,_headless_shell}-*/**/{chrome,chrome-headless-shell,headless_shell} flags=(unconfined) {
+  userns,
+
+  include if exists <local/playwright-chromium>
+}
