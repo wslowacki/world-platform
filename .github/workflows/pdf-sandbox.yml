@@ -12,6 +12,7 @@ on:
       - packages/engine/vitest.pdf.config.mts
       - packages/engine/package.json
       - pnpm-lock.yaml
+      - .github/apparmor/**
       - .github/seccomp/**
       - .github/workflows/pdf-sandbox.yml
   push:
@@ -53,6 +54,13 @@ jobs:
           done
 
       - run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      # Allow user namespaces for Playwright's Chromium only, so its sandbox can
+      # start under Ubuntu's AppArmor restriction (see .github/apparmor/README.md).
+      - name: Load the AppArmor profile for Playwright's Chromium
+        run: |
+          sudo install -m 644 .github/apparmor/playwright-chromium /etc/apparmor.d/playwright-chromium
+          sudo apparmor_parser -r /etc/apparmor.d/playwright-chromium
 
       - run: pnpm exec nx run @platform/engine:test-pdf
 
