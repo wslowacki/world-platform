@@ -1,0 +1,100 @@
+name: PDF sandbox
+
+# Renders PDFs with the Chromium sandbox enabled on a GitHub runner and in the
+# Playwright container as a non-root user with Playwright's seccomp profile
+# (engine PRD FR-124, ADR 0006). If the sandbox cannot start, the job fails;
+# switching it off is the owner's decision.
+
+on:
+  pull_request:
+    paths: &paths
+      - packages/engine/src/export/**
+      - packages/engine/vitest.pdf.config.mts
+      - packages/engine/package.json
+      - pnpm-lock.yaml
+      - .github/apparmor/**
+      - .github/seccomp/**
+      - .github/workflows/pdf-sandbox.yml
+  push:
+    branches: [main]
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pdf-sandbox-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  runner:
+    name: PDF on the Ubuntu runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Show kernel settings that affect the Chromium sandbox
+        run: |
+          uname -r
+          for key in kernel.apparmor_restrict_unprivileged_userns kernel.unprivileged_userns_clone user.max_user_namespaces; do
+            sysctl "$key" 2>/dev/null || echo "$key: not available"
+          done
+
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+
+      # Allow user namespaces for Playwright's Chromium only, so its sandbox can
+      # start under Ubuntu's AppArmor restriction (see .github/apparmor/README.md).
+      - name: Load the AppArmor profile for Playwright's Chromium
+        run: |
+          sudo install -m 644 .github/apparmor/playwright-chromium /etc/apparmor.d/playwright-chromium
+          sudo apparmor_parser -r /etc/apparmor.d/playwright-chromium
+
+      - run: pnpm exec nx run @platform/engine:test-pdf
+
+  container:
+    name: PDF in the Playwright container
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # The image tag follows the installed Playwright version, so the browsers
+      # baked into the image match the library. The repo's Node (from the
+      # runner) is mounted read-only because the image ships its own version.
+      - name: Run the PDF tests as pwuser with the seccomp profile
+        run: |
+          version=$(node -p "require('playwright/package.json').version")
+          node_home=$(dirname "$(dirname "$(command -v node)")")
+          chmod -R a+rwX .
+          docker run --rm --init --ipc=host \
+            --user pwuser \
+            --security-opt seccomp=.github/seccomp/playwright.json \
+            -v "$PWD:/work" -w /work/packages/engine \
+            -v "$node_home:/opt/node:ro" \
+            -e PATH=/opt/node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            "mcr.microsoft.com/playwright:v${version}-noble" \
+            bash -c 'id && node --version && ../../node_modules/.bin/vitest run --config vitest.pdf.config.mts'

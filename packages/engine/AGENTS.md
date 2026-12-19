@@ -20,3 +20,9 @@ Gamebook engine. Requirements: `.ai/init/engine/engine-prd.md`; stack decisions:
 - Every external input (content files, saves, bundles) is validated with a strict zod schema before use; unknown keys are errors.
 - Content never executes as code.
 - Every validator rule code has a fixture with the expected report and a documented fix (FR-113, FR-117a).
+
+## PDF rendering
+
+- `src/export/pdf/render-pdf.ts` prints HTML with Playwright's Chromium. Import Playwright only through the dynamic `import()` in that file, so every other command works without it (FR-128).
+- The Chromium sandbox stays on (`chromiumSandbox: true`). Keep `--no-sandbox` out of the code and CI; if the sandbox fails to start, stop and report it to the owner, who decides any workaround (FR-124).
+- Tests that need Chromium are named `*.pdf.spec.ts` and run only in `pnpm nx run @platform/engine:test-pdf` and the `pdf-sandbox` workflow. Install the browser once with `pnpm exec playwright install chromium --only-shell`.

@@ -11,3 +11,6 @@ pnpm-lock.yaml
 
 # Planning documents are edited by hand (Polish prose and wide tables)
 .ai
+
+# Copied verbatim from upstream so it can be diffed on updates
+.github/seccomp
