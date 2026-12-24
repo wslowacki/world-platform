@@ -349,7 +349,7 @@ importers:
   packages/engine:
     dependencies:
       playwright:
-        specifier: '>=1.66.0'
+        specifier: 1.66.1
         version: 1.66.1
 
   packages/eslint-plugin-ds: {}
